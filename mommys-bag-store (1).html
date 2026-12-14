@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8e5ee"><title>Mommy's Bag Store</title>
+<style>
+:root{--pink:#f4d7e5;--rose:#925675;--ink:#543747;--bg:#fff8fb;--line:#f0dce6}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff8fb,#f9eaf1);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+main{max-width:760px;margin:auto;padding:18px 14px 40px}.hero{background:linear-gradient(120deg,#f5d6e5,#fff0f5);border:1px solid #efd5e1;border-radius:24px;padding:22px;display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:11px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(25px,6vw,38px);margin:5px 0}.hero p{margin:0;font-size:13px}.hero .bag{font-size:65px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 5px 20px #9c64800b}.stat small,.muted{color:#987e8c;font-size:12px}.stat strong{display:block;font-size:clamp(14px,3.7vw,19px);margin-top:3px}
+.panel{margin-top:12px}.head{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:800}.track{height:8px;background:#f3e8ed;border-radius:20px;overflow:hidden;margin-top:8px}.track i{display:block;height:100%;background:#d78eaf;border-radius:20px;width:0}
+.customer{margin-top:12px;background:#fff7fa;border-radius:15px;padding:18px;text-align:center}.face{font-size:48px}.customer h3{margin:5px 0}.customer p{margin:5px;font-size:13px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+button{border:0;border-radius:12px;padding:12px;font-weight:750;font-size:13px;cursor:pointer;background:var(--pink);color:#75465e}button.primary{background:var(--rose);color:white}button:disabled{opacity:.4;cursor:not-allowed}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.product{border:1px solid var(--line);border-radius:14px;padding:11px}.product .emoji{font-size:29px}.product b{display:block;font-size:13px}.product small{color:#987e8c}.stock{font-size:12px;margin-top:7px}.restock{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.restock:last-child{border:0}.restock button{padding:9px}.log{font-size:12px;line-height:1.8;color:#866c7b}.footer{text-align:center;color:#a78c9b;font-size:11px;margin-top:17px}
+@media(min-width:600px){main{padding-top:28px}.products{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body><main>
+<header class="hero"><div><div class="eyebrow">WELCOME TO</div><h1>Mommy's Bag Store</h1><p>Your dream boutique starts here ♡</p></div><div class="bag">👜</div></header>
+<section class="stats"><div class="stat"><small>💰 Uang</small><strong id="money">Rp500.000</strong></div><div class="stat"><small>📅 Hari</small><strong id="day">1</strong></div><div class="stat"><small>⭐ Reputasi</small><strong id="rep">1</strong></div></section>
+<section class="panel"><div class="head"><span>🏬 Kondisi toko</span><span id="level">Level 1</span></div><div class="track"><i id="repbar"></i></div><div class="head muted" style="font-weight:400;margin-top:5px"><span>Popularitas</span><span id="reptext">10/100</span></div><div class="head" style="margin-top:14px;font-size:13px"><span>🎯 Target harian</span><span id="target">Rp300.000</span></div><div class="track"><i id="targetbar"></i></div><div class="muted" id="targettext" style="margin-top:5px">0% tercapai</div></section>
+<section class="panel"><div class="head"><span>🛎️ Pelanggan datang!</span><span class="muted" id="queue">Antrean: 0</span></div><div class="customer"><div class="face" id="face">👩🏻</div><h3 id="customer">Belum ada pelanggan</h3><p id="request">Buka toko dan panggil pelanggan pertamamu.</p><p id="budget" class="muted"></p></div><div class="actions"><button class="primary" id="serve" disabled>Layani pelanggan 💗</button><button id="next">Panggil pelanggan</button></div><p class="muted" id="feedback" aria-live="polite">Semangat, owner!</p></section>
+<section class="panel"><div class="head">👜 Etalase toko</div><div class="products" id="inventory"></div></section>
+<section class="panel"><div class="head">📦 Gudang & restock</div><p class="muted">Beli stok baru dengan modal sendiri.</p><div id="restocks"></div></section>
+<section class="panel"><div class="head">✨ Upgrade butik</div><div class="restock"><div><b>Dekorasi toko</b><div class="muted" id="upgradeDesc">Buat toko makin menarik!</div></div><button id="upgrade">Upgrade Rp250.000</button></div></section>
+<section class="panel"><div class="head">📒 Catatan penjualan</div><div class="stats"><div class="stat"><small>Total terjual</small><strong id="sold">0</strong></div><div class="stat"><small>Omzet</small><strong id="revenue">Rp0</strong></div><div class="stat"><small>Bonus target</small><strong id="bonus">Rp0</strong></div></div><div class="log" id="log">Toko baru dibuka. Semangat, owner! ♡</div><button id="close" class="primary" style="width:100%;margin-top:12px">🌙 Tutup toko & lanjut hari berikutnya</button></section>
+<div class="footer">Mommy's Bag Store © · Progress tersimpan di browser ini ♡<br><button id="reset" style="margin-top:10px">Reset game ↻</button></div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),fmt=n=>'Rp'+Math.floor(n).toLocaleString('id-ID');
+const initial=[['tote','Cute Tote Bag','👜',125000,70000,3],['sling','Mini Sling Bag','👛',150000,85000,2],['shoulder','Shoulder Bag','🛍️',185000,110000,2],['luxury','Luxury Handbag','💼',250000,155000,1]];
+let s;
+function fresh(){return {money:500000,day:1,rep:10,sold:0,revenue:0,upgrade:0,target:300000,earned:0,products:initial.map(x=>({id:x[0],name:x[1],emoji:x[2],price:x[3],cost:x[4],stock:x[5]})),customer:null,logs:['Toko baru dibuka. Semangat, owner! ♡']}}
+try{s=JSON.parse(localStorage.getItem('mommyBagSave'))||fresh()}catch{s=fresh()}
+const save=()=>localStorage.setItem('mommyBagSave',JSON.stringify(s)),log=x=>{s.logs.unshift(x);s.logs=s.logs.slice(0,5)};
+function render(){
+$('money').textContent=fmt(s.money);$('day').textContent=s.day;$('rep').textContent=Math.floor(s.rep/20+1);$('level').textContent='Level '+(s.upgrade+1);
+$('repbar').style.width=s.rep+'%';$('reptext').textContent=s.rep+'/100';$('target').textContent=fmt(s.target);$('targetbar').style.width=Math.min(100,s.earned/s.target*100)+'%';$('targettext').textContent=Math.floor(s.earned/s.target*100)+'% tercapai';
+$('sold').textContent=s.sold;$('revenue').textContent=fmt(s.revenue);$('bonus').textContent=fmt(s.earned>=s.target?100000:0);
+$('inventory').innerHTML=s.products.map(p=>`<div class="product"><div class="emoji">${p.emoji}</div><b>${p.name}</b><small>${fmt(p.price)}</small><div class="stock">Stok: <b>${p.stock}</b></div></div>`).join('');
+$('restocks').innerHTML=s.products.map(p=>`<div class="restock"><div><b style="font-size:13px">${p.emoji} ${p.name}</b><div class="muted">Modal ${fmt(p.cost)} / pcs</div></div><button data-buy="${p.id}">+1 stok</button></div>`).join('');
+document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{let p=s.products.find(x=>x.id===b.dataset.buy);if(s.money<p.cost){$('feedback').textContent='Uang belum cukup untuk restock!';return}p.stock++;s.money-=p.cost;log('📦 Restock '+p.name);save();render()});
+$('upgrade').disabled=s.upgrade>=5||s.money<250000*(s.upgrade+1);$('upgrade').textContent=s.upgrade>=5?'MAX LEVEL':'Upgrade '+fmt(250000*(s.upgrade+1));$('upgradeDesc').textContent=s.upgrade>=5?'Butik mencapai level maksimal!':'Level '+(s.upgrade+1)+' → '+(s.upgrade+2);
+$('serve').disabled=!s.customer;$('queue').textContent='Antrean: '+(s.customer?1:0);$('log').innerHTML=s.logs.join('<br>');
+}
+function call(){if(s.customer){$('feedback').textContent='Layani pelanggan sekarang dulu ya!';return}let p=s.products[Math.floor(Math.random()*4)],names=['Nadia','Celine','Alya','Salsa','Keisha','Mira','Putri','Amanda','Bella','Dinda'];s.customer={name:names[Math.floor(Math.random()*names.length)],face:['👩🏻','👩🏼','👩🏽','👩🏻‍🦰','👩🏾'][Math.floor(Math.random()*5)],id:p.id,budget:p.price+Math.floor(Math.random()*3)*30000};$('face').textContent=s.customer.face;$('customer').textContent=s.customer.name+' datang!';$('request').textContent='Ingin membeli: '+p.emoji+' '+p.name;$('budget').textContent='Budget: '+fmt(s.customer.budget);$('feedback').textContent='Pilih Layani pelanggan untuk menyelesaikan transaksi.';render()}
+$('next').onclick=call;
+$('serve').onclick=()=>{if(!s.customer)return;let p=s.products.find(x=>x.id===s.customer.id),c=s.customer;if(p.stock<=0){s.rep=Math.max(0,s.rep-2);$('feedback').textContent='Yah, stok habis. Pelanggan kecewa.';log('❌ Pelanggan pulang karena stok habis.')}else if(p.price>c.budget){s.rep=Math.max(0,s.rep-1);$('feedback').textContent='Budget pelanggan kurang. Transaksi batal.';log('❌ '+c.name+' batal membeli.')}else{p.stock--;s.money+=p.price;s.revenue+=p.price;s.earned+=p.price;s.sold++;s.rep=Math.min(100,s.rep+5);$('feedback').textContent='YAY! '+c.name+' membeli '+p.name+'! +'+fmt(p.price)+' 💗';log('💰 '+c.name+' membeli '+p.name+' ('+fmt(p.price)+')')}
+s.customer=null;$('face').textContent='💗';$('customer').textContent='Terima kasih!';$('request').textContent='Pelanggan berikutnya siap dilayani?';$('budget').textContent='';save();render()};
+$('upgrade').onclick=()=>{let cost=250000*(s.upgrade+1);if(s.money<cost||s.upgrade>=5)return;s.money-=cost;s.upgrade++;s.rep=Math.min(100,s.rep+10);log('✨ Butik naik ke level '+(s.upgrade+1));save();render()};
+$('close').onclick=()=>{if(s.customer){$('feedback').textContent='Selesaikan pelanggan dulu sebelum tutup toko!';return}let bonus=s.earned>=s.target?100000:0;s.money+=bonus;let msg=bonus?'🎉 Target tercapai! Bonus '+fmt(bonus)+'!':'Belum mencapai target. Besok coba lagi ya!';log('Hari '+s.day+' selesai · '+msg);s.day++;s.target=Math.round(s.target*1.12);s.earned=0;$('feedback').textContent=msg;save();render()};
+$('reset').onclick=()=>{if(confirm('Yakin mau mulai ulang dari awal?')){s=fresh();$('face').textContent='👩🏻';$('customer').textContent='Belum ada pelanggan';$('request').textContent='Buka toko dan panggil pelanggan pertamamu.';$('budget').textContent='';$('feedback').textContent='Toko baru dibuka!';save();render()}};
+render();
+})();
+</script></body></html>
